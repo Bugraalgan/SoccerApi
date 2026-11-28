@@ -1,0 +1,6 @@
+@Project5ApiSoccer.WebApi_HostAddress = http://localhost:5083
+
+GET {{Project5ApiSoccer.WebApi_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
