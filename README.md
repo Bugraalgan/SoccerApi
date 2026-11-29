@@ -41,6 +41,26 @@ GoalZone, İngiltere Premier League 2023/2024 sezonunun maç sonuçlarını, fik
 ## Veri Kaynağı
 
 Projede kullanılan Premier League 2023/2024 sezon verileri Sportmonks API aracılığıyla alınmıştır. Seçili maçların istatistikleri yönetim ekranından girilmiştir.
+## Ekran Görüntüleri
+
+### Haftalık Maç Sonuçları
+![Haftalık maç sonuçları]<img width="1907" height="975" alt="Ekran görüntüsü 2026-11-29 191303" src="https://github.com/user-attachments/assets/300dd2eb-1e22-450d-a036-88dbd3cf5e10" />
+
+
+### Fikstür
+![Fikstür]<img width="1907" height="972" alt="Ekran görüntüsü 2026-11-29 191439" src="https://github.com/user-attachments/assets/c1d1e915-c101-4e23-ae45-06d9c2ee0499" />
+
+
+
+### Puan Durumu
+![Puan durumu]<img width="1908" height="972" alt="Ekran görüntüsü 2026-11-29 191345" src="https://github.com/user-attachments/assets/a72ddbb2-1be1-49ff-b81f-9f77b03ddde3" />
+
+
+### Maç Detayı
+![Maç detayı]
+<img width="1911" height="972" alt="Ekran görüntüsü 2026-11-29 191603" src="https://github.com/user-attachments/assets/046ef200-3203-462e-afc2-73b989995500" />
+<img width="1908" height="968" alt="Ekran görüntüsü 2026-11-29 191639" src="https://github.com/user-attachments/assets/74d7c711-9b90-43da-8dbb-d7ab6d13d9e5" />
+
 
 ## Not
 
