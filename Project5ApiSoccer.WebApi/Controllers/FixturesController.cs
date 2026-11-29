@@ -19,10 +19,10 @@ namespace Project5ApiSoccer.WebApi.Controllers
         }
 
         [HttpGet]
-        [HttpGet]
         public async Task<IActionResult> FixtureList(
-    [FromQuery] int? weekNumber,
-    [FromQuery] MatchStatus? status)
+            [FromQuery] int? weekNumber,
+            [FromQuery] MatchStatus? status,
+            [FromQuery] int? seasonId)
         {
             if (weekNumber.HasValue &&
                 (weekNumber.Value < 1 || weekNumber.Value > 38))
@@ -37,6 +37,25 @@ namespace Project5ApiSoccer.WebApi.Controllers
             }
 
             var query = _context.Fixtures.AsQueryable();
+
+            if (seasonId.HasValue)
+            {
+                if (seasonId.Value < 1)
+                {
+                    return BadRequest("Geçerli bir sezon seçilmelidir.");
+                }
+
+                var seasonExists = await _context.Seasons
+                    .AnyAsync(season => season.SeasonId == seasonId.Value);
+
+                if (!seasonExists)
+                {
+                    return NotFound("Sezon bulunamadı.");
+                }
+
+                query = query.Where(fixture =>
+                    fixture.SeasonId == seasonId.Value);
+            }
 
             if (weekNumber.HasValue)
             {
@@ -77,6 +96,8 @@ namespace Project5ApiSoccer.WebApi.Controllers
                     MatchDate = fixture.MatchDate,
                     ImageUrl = fixture.ImageUrl,
                     Status = fixture.Status
+
+
                 })
                 .ToListAsync();
 
@@ -86,6 +107,14 @@ namespace Project5ApiSoccer.WebApi.Controllers
         public async Task<IActionResult> CreateFixture(
             CreateFixtureDto createFixtureDto)
         {
+            var seasonExists = await _context.Seasons
+    .AnyAsync(season => season.SeasonId == createFixtureDto.SeasonId);
+
+            if (!seasonExists)
+            {
+                return BadRequest("Seçilen sezon bulunamadı.");
+            }
+
             var homeTeamExists = await _context.Teams
                 .AnyAsync(team => team.TeamId == createFixtureDto.HomeTeamId);
 
@@ -104,6 +133,7 @@ namespace Project5ApiSoccer.WebApi.Controllers
 
             var fixture = new Fixture
             {
+                SeasonId = createFixtureDto.SeasonId,
                 WeekNumber = createFixtureDto.WeekNumber,
                 HomeTeamId = createFixtureDto.HomeTeamId,
                 AwayTeamId = createFixtureDto.AwayTeamId,
@@ -113,8 +143,10 @@ namespace Project5ApiSoccer.WebApi.Controllers
                 AwayFullTimeScore = createFixtureDto.AwayFullTimeScore,
                 StadiumName = createFixtureDto.StadiumName,
                 MatchDate = createFixtureDto.MatchDate!.Value,
-                ImageUrl = createFixtureDto.ImageUrl,
+                ImageUrl = createFixtureDto.ImageUrl ?? string.Empty,
+
                 Status = createFixtureDto.Status
+
             };
 
             _context.Fixtures.Add(fixture);

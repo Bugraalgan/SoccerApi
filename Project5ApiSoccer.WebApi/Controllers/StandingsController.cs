@@ -20,6 +20,8 @@ namespace Project5ApiSoccer.WebApi.Controllers
         [HttpGet]
         public async Task<IActionResult> GetStandings()
         {
+
+
             var teams = await _context.Teams
                 .Select(team => new
                 {
@@ -31,6 +33,7 @@ namespace Project5ApiSoccer.WebApi.Controllers
 
             var matches = await _context.Fixtures
                 .Where(match =>
+                    match.SeasonId == 2 &&
                     match.Status == MatchStatus.Completed &&
                     match.HomeFullTimeScore.HasValue &&
                     match.AwayFullTimeScore.HasValue)

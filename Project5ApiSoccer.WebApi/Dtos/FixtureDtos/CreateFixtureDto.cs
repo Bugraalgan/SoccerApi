@@ -5,6 +5,9 @@ namespace Project5ApiSoccer.WebApi.Dtos.FixtureDtos
 {
     public class CreateFixtureDto : IValidatableObject
     {
+        [Range(1, int.MaxValue, ErrorMessage = "Sezon seçilmelidir.")]
+        public int SeasonId { get; set; }
+
         [Range(1, 38, ErrorMessage = "Hafta 1 ile 38 arasında olmalıdır.")]
         public int WeekNumber { get; set; }
 
@@ -32,7 +35,7 @@ namespace Project5ApiSoccer.WebApi.Dtos.FixtureDtos
         [Required(ErrorMessage = "Maç tarihi zorunludur.")]
         public DateTime? MatchDate { get; set; }
 
-        public string ImageUrl { get; set; } = string.Empty;
+        public string? ImageUrl { get; set; }
 
         [EnumDataType(typeof(MatchStatus))]
         public MatchStatus Status { get; set; } = MatchStatus.NotStarted;

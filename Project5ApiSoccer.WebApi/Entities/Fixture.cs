@@ -6,6 +6,9 @@ namespace Project5ApiSoccer.WebApi.Entities
     {
         public int FixtureId { get; set; }
 
+        public int? SportmonksId { get; set; }
+        public int? SeasonId { get; set; }
+        public Season? Season { get; set; }
         public int WeekNumber { get; set; }
 
         public int HomeTeamId { get; set; }

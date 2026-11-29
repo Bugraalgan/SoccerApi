@@ -28,7 +28,7 @@ namespace Project5ApiSoccer.WebUI.Controllers
             var client = _httpClientFactory.CreateClient();
 
             var response = await client.GetAsync(
-                $"https://localhost:7145/api/Fixtures?weekNumber={weekNumber}&status=2");
+    $"https://localhost:7145/api/Fixtures?seasonId=2&weekNumber={weekNumber}&status=2");
 
             response.EnsureSuccessStatusCode();
 

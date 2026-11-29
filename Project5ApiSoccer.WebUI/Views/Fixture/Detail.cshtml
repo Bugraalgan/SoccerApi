@@ -12,6 +12,20 @@
 
 <main class="content" style="color:var(--t1);">
     <div class="wrap">
+        @if (TempData["SuccessMessage"] is string message)
+        {
+            <div class="alert alert-success" role="alert">
+                @message
+            </div>
+        }
+
+        @if (TempData["InfoMessage"] is string infoMessage)
+        {
+            <div class="alert alert-info" role="alert">
+                @infoMessage
+            </div>
+        }
+
         <a asp-controller="Home"
            asp-action="Index"
            asp-route-weekNumber="@Model.Fixture.WeekNumber"
@@ -19,6 +33,23 @@
             <i class="bi bi-arrow-left"></i>
             Haftanın sonuçlarına dön
         </a>
+
+        <a asp-controller="AdminMatchEvent"
+           asp-action="Create"
+           asp-route-fixtureId="@Model.Fixture.FixtureId"
+           class="btn btn-success mb-4">
+            Olay Ekle
+        </a>
+
+        @if (Model.Statistics == null)
+        {
+            <a asp-controller="AdminMatchStatistic"
+               asp-action="Create"
+               asp-route-fixtureId="@Model.Fixture.FixtureId"
+               class="btn btn-primary mb-4">
+                İstatistik Ekle
+            </a>
+        }
 
         <div class="row g-4">
             <div class="col-lg-7">

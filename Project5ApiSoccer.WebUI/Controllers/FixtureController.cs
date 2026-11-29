@@ -85,5 +85,39 @@ namespace Project5ApiSoccer.WebUI.Controllers
 
             return View(model);
         }
+
+        public async Task<IActionResult> Index(int weekNumber = 1)
+        {
+            if (weekNumber < 1 || weekNumber > 38)
+            {
+                return BadRequest("Hafta 1 ile 38 arasında olmalıdır.");
+            }
+
+            var model = new FixtureListViewModel
+            {
+                SelectedWeek = weekNumber,
+                NextWeek = weekNumber < 38 ? weekNumber + 1 : (int?)null
+            };
+
+            if (!model.NextWeek.HasValue)
+            {
+                return View(model);
+            }
+
+            var client = _httpClientFactory.CreateClient();
+
+            var response = await client.GetAsync(
+     $"https://localhost:7145/api/Fixtures?seasonId=2&weekNumber={model.NextWeek.Value}");
+
+            response.EnsureSuccessStatusCode();
+
+            var jsonData = await response.Content.ReadAsStringAsync();
+
+            model.Fixtures =
+                JsonConvert.DeserializeObject<List<ResultFixtureDto>>(jsonData)
+                ?? new List<ResultFixtureDto>();
+
+            return View(model);
+        }
     }
 }

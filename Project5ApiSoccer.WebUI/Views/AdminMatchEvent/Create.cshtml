@@ -1,0 +1,115 @@
+﻿@model Project5ApiSoccer.WebUI.Models.CreateMatchEventViewModel
+@using Project5ApiSoccer.WebUI.Enums
+
+@{
+    Layout = "_GoalZoneLayout";
+    ViewData["Title"] = "Maç Olayı Ekle";
+    ViewData["PageCss"] = "home.css";
+    ViewData["ActivePage"] = "Admin";
+}
+
+<main class="wrap"
+      style="padding-top:40px; padding-bottom:60px; color:var(--t1);">
+
+    <h1>Maç Olayı Ekle</h1>
+    <p class="mb-4">@Model.MatchTitle</p>
+
+    <form asp-controller="AdminMatchEvent"
+          asp-action="Create"
+          method="post">
+
+        <input asp-for="Event.FixtureId" type="hidden" />
+
+        <div asp-validation-summary="All"
+             class="text-danger mb-3"></div>
+
+        <div class="row g-3">
+            <div class="col-md-6">
+                <label asp-for="Event.TeamId"
+                       class="form-label">Takım</label>
+
+                <select asp-for="Event.TeamId"
+                        asp-items="Model.Teams"
+                        class="form-select">
+                    <option value="">Takım seçiniz</option>
+                </select>
+            </div>
+
+            <div class="col-md-6">
+                <label asp-for="Event.EventType"
+                       class="form-label">Olay Türü</label>
+
+                <select asp-for="Event.EventType" class="form-select">
+                    <option value="">Olay türü seçiniz</option>
+                    <option value="@((int)MatchEventType.Goal)">
+                        Gol
+                    </option>
+                    <option value="@((int)MatchEventType.YellowCard)">
+                        Sarı kart
+                    </option>
+                    <option value="@((int)MatchEventType.RedCard)">
+                        Kırmızı kart
+                    </option>
+                    <option value="@((int)MatchEventType.Substitution)">
+                        Oyuncu değişikliği
+                    </option>
+                </select>
+            </div>
+
+            <div class="col-md-6">
+                <label asp-for="Event.PlayerName"
+                       class="form-label">
+                    Oyuncu Adı — Değişiklikte Çıkan Oyuncu
+                </label>
+
+                <input asp-for="Event.PlayerName"
+                       class="form-control" />
+            </div>
+
+            <div class="col-md-6">
+                <label asp-for="Event.IncomingPlayerName"
+                       class="form-label">
+                    Giren Oyuncu — Yalnızca Oyuncu Değişikliğinde
+                </label>
+
+                <input asp-for="Event.IncomingPlayerName"
+                       class="form-control" />
+            </div>
+
+            <div class="col-md-6">
+                <label asp-for="Event.Minute"
+                       class="form-label">Dakika</label>
+
+                <input asp-for="Event.Minute"
+                       type="number" min="1" max="90"
+                       class="form-control" />
+            </div>
+
+            <div class="col-md-6">
+                <label asp-for="Event.AddedMinute"
+                       class="form-label">İlave Dakika — İsteğe Bağlı</label>
+
+                <input asp-for="Event.AddedMinute"
+                       type="number" min="1"
+                       class="form-control" />
+            </div>
+        </div>
+
+        <p class="mt-3" style="color:var(--t2);">
+            Örneğin 90+3 için dakika alanına 90,
+            ilave dakika alanına 3 yazın.
+            İlave süre yoksa ikinci alanı boş bırakın.
+        </p>
+
+        <button type="submit" class="btn btn-success mt-3">
+            Olayı Kaydet
+        </button>
+    </form>
+
+    <a asp-controller="Fixture"
+       asp-action="Detail"
+       asp-route-id="@Model.Event.FixtureId"
+       class="btn btn-outline-light mt-3">
+        Maça Dön
+    </a>
+</main>

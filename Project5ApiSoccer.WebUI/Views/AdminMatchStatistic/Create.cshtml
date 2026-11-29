@@ -1,0 +1,135 @@
+﻿@model Project5ApiSoccer.WebUI.Models.CreateMatchStatisticViewModel
+
+@{
+    Layout = "_GoalZoneLayout";
+    ViewData["Title"] = "İstatistik Ekle";
+    ViewData["PageCss"] = "home.css";
+    ViewData["ActivePage"] = "Admin";
+}
+
+<main class="wrap"
+      style="padding-top:40px; padding-bottom:60px; color:var(--t1);">
+
+    <h1>Maç İstatistikleri Ekle</h1>
+    <p class="mb-4">@Model.MatchTitle</p>
+
+    <form asp-controller="AdminMatchStatistic"
+          asp-action="Create"
+          method="post">
+
+        <input asp-for="Statistic.FixtureId" type="hidden" />
+
+        <div asp-validation-summary="All"
+             class="text-danger mb-3"></div>
+
+        <div class="table-responsive">
+            <table class="table table-dark align-middle">
+                <thead>
+                    <tr>
+                        <th scope="col">İstatistik</th>
+                        <th scope="col">@Model.HomeTeamName</th>
+                        <th scope="col">@Model.AwayTeamName</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    <tr>
+                        <th scope="row">Topa sahip olma (%)</th>
+                        <td>
+                            <input asp-for="Statistic.HomePossession"
+                                   type="number" min="0" max="100"
+                                   class="form-control"
+                                   aria-label="Ev sahibi topa sahip olma yüzdesi" />
+                        </td>
+                        <td>
+                            <input asp-for="Statistic.AwayPossession"
+                                   type="number" min="0" max="100"
+                                   class="form-control"
+                                   aria-label="Deplasman topa sahip olma yüzdesi" />
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <th scope="row">Toplam şut</th>
+                        <td>
+                            <input asp-for="Statistic.HomeTotalShots"
+                                   type="number" min="0"
+                                   class="form-control"
+                                   aria-label="Ev sahibi toplam şut" />
+                        </td>
+                        <td>
+                            <input asp-for="Statistic.AwayTotalShots"
+                                   type="number" min="0"
+                                   class="form-control"
+                                   aria-label="Deplasman toplam şut" />
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <th scope="row">İsabetli şut</th>
+                        <td>
+                            <input asp-for="Statistic.HomeShotsOnTarget"
+                                   type="number" min="0"
+                                   class="form-control"
+                                   aria-label="Ev sahibi isabetli şut" />
+                        </td>
+                        <td>
+                            <input asp-for="Statistic.AwayShotsOnTarget"
+                                   type="number" min="0"
+                                   class="form-control"
+                                   aria-label="Deplasman isabetli şut" />
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <th scope="row">Korner</th>
+                        <td>
+                            <input asp-for="Statistic.HomeCorners"
+                                   type="number" min="0"
+                                   class="form-control"
+                                   aria-label="Ev sahibi korner" />
+                        </td>
+                        <td>
+                            <input asp-for="Statistic.AwayCorners"
+                                   type="number" min="0"
+                                   class="form-control"
+                                   aria-label="Deplasman korner" />
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <th scope="row">Faul</th>
+                        <td>
+                            <input asp-for="Statistic.HomeFouls"
+                                   type="number" min="0"
+                                   class="form-control"
+                                   aria-label="Ev sahibi faul" />
+                        </td>
+                        <td>
+                            <input asp-for="Statistic.AwayFouls"
+                                   type="number" min="0"
+                                   class="form-control"
+                                   aria-label="Deplasman faul" />
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <p style="color:var(--t2);">
+            Topa sahip olma toplamı 100 olmalıdır.
+            İsabetli şut, toplam şuttan fazla olamaz.
+        </p>
+
+        <button type="submit" class="btn btn-success mt-3">
+            İstatistikleri Kaydet
+        </button>
+    </form>
+
+    <a asp-controller="Fixture"
+       asp-action="Detail"
+       asp-route-id="@Model.Statistic.FixtureId"
+       class="btn btn-outline-light mt-3">
+        Maça Dön
+    </a>
+</main>

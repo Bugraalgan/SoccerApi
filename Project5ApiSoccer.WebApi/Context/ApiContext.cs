@@ -44,6 +44,19 @@ namespace Project5ApiSoccer.WebApi.Context
                 .WithOne()
                 .HasForeignKey<MatchStatistic>(statistic => statistic.FixtureId)
                 .OnDelete(DeleteBehavior.NoAction);
+            modelBuilder.Entity<Fixture>()
+                .HasOne(fixture => fixture.Season)
+                .WithMany(season => season.Fixtures)
+                .HasForeignKey(fixture => fixture.SeasonId)
+                .OnDelete(DeleteBehavior.NoAction);
+            modelBuilder.Entity<Team>()
+                .HasIndex(team => team.SportmonksId)
+                .IsUnique()
+                .HasFilter("[SportmonksId] IS NOT NULL");
+            modelBuilder.Entity<Fixture>()
+                .HasIndex(fixture => fixture.SportmonksId)
+                .IsUnique()
+                .HasFilter("[SportmonksId] IS NOT NULL");
         }
 
         public DbSet<Product> Products { get; set; }
@@ -53,5 +66,7 @@ namespace Project5ApiSoccer.WebApi.Context
         public DbSet<Fixture> Fixtures { get; set; }
         public DbSet<MatchEvent> MatchEvents { get; set; }
         public DbSet<MatchStatistic> MatchStatistics { get; set; }
-        }
+
+        public DbSet<Season> Seasons { get; set; }
+    }
 }

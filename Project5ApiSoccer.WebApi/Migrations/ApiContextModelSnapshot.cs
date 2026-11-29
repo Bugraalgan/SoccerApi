@@ -97,6 +97,12 @@ namespace Project5ApiSoccer.WebApi.Migrations
                     b.Property<DateTime>("MatchDate")
                         .HasColumnType("datetime2");
 
+                    b.Property<int?>("SeasonId")
+                        .HasColumnType("int");
+
+                    b.Property<int?>("SportmonksId")
+                        .HasColumnType("int");
+
                     b.Property<string>("StadiumName")
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
@@ -112,6 +118,12 @@ namespace Project5ApiSoccer.WebApi.Migrations
                     b.HasIndex("AwayTeamId");
 
                     b.HasIndex("HomeTeamId");
+
+                    b.HasIndex("SeasonId");
+
+                    b.HasIndex("SportmonksId")
+                        .IsUnique()
+                        .HasFilter("[SportmonksId] IS NOT NULL");
 
                     b.ToTable("Fixtures");
                 });
@@ -232,6 +244,23 @@ namespace Project5ApiSoccer.WebApi.Migrations
                     b.ToTable("Products");
                 });
 
+            modelBuilder.Entity("Project5ApiSoccer.WebApi.Entities.Season", b =>
+                {
+                    b.Property<int>("SeasonId")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("SeasonId"));
+
+                    b.Property<string>("SeasonName")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.HasKey("SeasonId");
+
+                    b.ToTable("Seasons");
+                });
+
             modelBuilder.Entity("Project5ApiSoccer.WebApi.Entities.Team", b =>
                 {
                     b.Property<int>("TeamId")
@@ -244,11 +273,18 @@ namespace Project5ApiSoccer.WebApi.Migrations
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
+                    b.Property<int?>("SportmonksId")
+                        .HasColumnType("int");
+
                     b.Property<string>("TeamName")
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
                     b.HasKey("TeamId");
+
+                    b.HasIndex("SportmonksId")
+                        .IsUnique()
+                        .HasFilter("[SportmonksId] IS NOT NULL");
 
                     b.ToTable("Teams");
                 });
@@ -267,9 +303,16 @@ namespace Project5ApiSoccer.WebApi.Migrations
                         .OnDelete(DeleteBehavior.NoAction)
                         .IsRequired();
 
+                    b.HasOne("Project5ApiSoccer.WebApi.Entities.Season", "Season")
+                        .WithMany("Fixtures")
+                        .HasForeignKey("SeasonId")
+                        .OnDelete(DeleteBehavior.NoAction);
+
                     b.Navigation("AwayTeam");
 
                     b.Navigation("HomeTeam");
+
+                    b.Navigation("Season");
                 });
 
             modelBuilder.Entity("Project5ApiSoccer.WebApi.Entities.MatchEvent", b =>
@@ -316,6 +359,11 @@ namespace Project5ApiSoccer.WebApi.Migrations
             modelBuilder.Entity("Project5ApiSoccer.WebApi.Entities.Category", b =>
                 {
                     b.Navigation("Products");
+                });
+
+            modelBuilder.Entity("Project5ApiSoccer.WebApi.Entities.Season", b =>
+                {
+                    b.Navigation("Fixtures");
                 });
 #pragma warning restore 612, 618
         }

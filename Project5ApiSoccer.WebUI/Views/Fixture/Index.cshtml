@@ -1,0 +1,188 @@
+﻿@model Project5ApiSoccer.WebUI.Models.FixtureListViewModel
+@using Project5ApiSoccer.WebUI.Enums
+
+@{
+    Layout = "_GoalZoneLayout";
+    ViewData["Title"] = "Fikstür";
+    ViewData["PageCss"] = "fixtures.css";
+    ViewData["ActivePage"] = "Fixtures";
+}
+
+<section class="pg-head">
+    <div class="wrap">
+        <div class="pg-badge">
+            <i class="bi bi-trophy-fill"></i>
+            Premier League
+        </div>
+
+        @if (Model.NextWeek.HasValue)
+        {
+            <h1 class="pg-title">
+                Hafta
+                <span style="color:var(--blue)">@Model.NextWeek</span>
+                Fikstürü
+            </h1>
+
+            <p class="pg-sub">
+                @Model.SelectedWeek. haftadan sonraki hafta
+                · @Model.Fixtures.Count maç
+            </p>
+        }
+        else
+        {
+            <h1 class="pg-title">Sezon Sonu</h1>
+            <p class="pg-sub">38. haftadan sonra yeni bir hafta bulunmuyor.</p>
+        }
+    </div>
+</section>
+
+<main>
+    <div class="wrap"
+         style="padding-top:28px; padding-bottom:56px; color:var(--t1);">
+
+        <form asp-controller="Fixture"
+              asp-action="Index"
+              method="get"
+              class="d-flex align-items-center gap-2 mb-4">
+
+            <label for="weekNumber" class="text-nowrap">
+                Seçilen hafta:
+            </label>
+
+            <select id="weekNumber"
+                    name="weekNumber"
+                    class="form-select"
+                    style="max-width:160px;">
+
+                @for (int week = 1; week <= 38; week++)
+                {
+                    if (week == Model.SelectedWeek)
+                    {
+                        <option value="@week" selected>@week. Hafta</option>
+                    }
+                    else
+                    {
+                        <option value="@week">@week. Hafta</option>
+                    }
+                }
+            </select>
+
+            <button type="submit" class="btn btn-success">
+                Göster
+            </button>
+        </form>
+
+        @if (Model.NextWeek.HasValue)
+        {
+            @if (Model.Fixtures.Count == 0)
+            {
+                <p>Bu haftaya ait maç kaydı bulunmuyor.</p>
+            }
+            else
+            {
+                @foreach (var match in Model.Fixtures)
+                {
+                    var statusText = match.Status switch
+                    {
+                        MatchStatus.NotStarted => "Henüz oynanmadı",
+                        MatchStatus.InProgress => "Devam ediyor",
+                        MatchStatus.Completed => "Tamamlandı",
+                        _ => "Bilinmiyor"
+                    };
+
+                    <div class="fx-card">
+                        <div class="fx-inner">
+
+                            <div class="fx-time-col">
+                                <div class="fx-time">
+                                    @match.MatchDate.ToString("HH:mm")
+                                </div>
+
+                                <div class="fx-day-label">
+                                    @match.MatchDate.ToString("dd.MM.yyyy")
+                                </div>
+                            </div>
+
+                            <div class="fx-divider"></div>
+
+                            <div class="fx-teams">
+                                <div class="fx-team-home">
+                                    <span class="fx-name home">
+                                        @match.HomeTeamName
+                                    </span>
+
+                                    <div class="fx-logo">
+                                        @if (!string.IsNullOrWhiteSpace(match.HomeTeamLogoUrl))
+                                        {
+                                            <img src="@match.HomeTeamLogoUrl"
+                                                 alt="@match.HomeTeamName"
+                                                 onerror="this.onerror=null; this.parentNode.textContent='⚽';" />
+                                        }
+                                        else
+                                        {
+                                            <span>⚽</span>
+                                        }
+                                    </div>
+                                </div>
+
+                                <div class="vs-block">
+                                    <span class="vs-text">
+                                        @if (match.Status == MatchStatus.Completed &&
+                                                                    match.HomeFullTimeScore.HasValue &&
+                                                                    match.AwayFullTimeScore.HasValue)
+                                        {
+                                            <span>
+                                                @match.HomeFullTimeScore–@match.AwayFullTimeScore
+                                            </span>
+                                        }
+                                        else
+                                        {
+                                            <span>VS</span>
+                                        }
+                                    </span>
+                                </div>
+
+                                <div class="fx-team-away">
+                                    <div class="fx-logo">
+                                        @if (!string.IsNullOrWhiteSpace(match.AwayTeamLogoUrl))
+                                        {
+                                            <img src="@match.AwayTeamLogoUrl"
+                                                 alt="@match.AwayTeamName"
+                                                 onerror="this.onerror=null; this.parentNode.textContent='⚽';" />
+                                        }
+                                        else
+                                        {
+                                            <span>⚽</span>
+                                        }
+                                    </div>
+
+                                    <span class="fx-name">
+                                        @match.AwayTeamName
+                                    </span>
+                                </div>
+                            </div>
+
+                            <div class="fx-right">
+                                <span class="fx-stadium">
+                                    <i class="bi bi-geo-alt"></i>
+                                    @match.StadiumName
+                                </span>
+
+                                <small>@statusText</small>
+
+                                <a asp-controller="Fixture"
+                                   asp-action="Detail"
+                                   asp-route-id="@match.FixtureId"
+                                   class="notify-btn">
+                                    <i class="bi bi-chevron-right"></i>
+                                    <span>Maç Detayı</span>
+                                </a>
+                            </div>
+
+                        </div>
+                    </div>
+                }
+            }
+        }
+    </div>
+</main>

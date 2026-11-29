@@ -1,0 +1,164 @@
+﻿@model List<Project5ApiSoccer.WebUI.Dtos.StandingDtos.ResultStandingDto>
+
+@{
+    Layout = "_GoalZoneLayout";
+    ViewData["Title"] = "Puan Durumu";
+    ViewData["PageCss"] = "standings.css";
+    ViewData["ActivePage"] = "Standings";
+}
+
+<section class="pg-head">
+    <div class="wrap">
+        <div class="pg-badge">
+            <i class="bi bi-trophy-fill"></i>
+            Premier League
+        </div>
+
+        <h1 class="pg-title">
+            Puan <span style="color:var(--green)">Durumu</span>
+        </h1>
+
+        <p class="pg-sub">
+            Kayıtlı tamamlanan maçlara göre · @Model.Count takım
+        </p>
+    </div>
+</section>
+
+<main>
+    <div class="wrap">
+        <div class="tbl-wrap">
+
+            @if (Model.Count == 0)
+            {
+                <p>Henüz takım kaydı bulunmuyor.</p>
+            }
+            else
+            {
+                <div style="overflow-x:auto;
+                                border-radius:var(--r3);
+                                border:1px solid var(--border);">
+
+                    <table class="std-table" style="min-width:620px;">
+                        <thead>
+                            <tr>
+                                <th scope="col">#</th>
+                                <th scope="col" class="team-col">Takım</th>
+                                <th scope="col">O</th>
+                                <th scope="col">G</th>
+                                <th scope="col">B</th>
+                                <th scope="col">M</th>
+                                <th scope="col" class="hide-sm">AG</th>
+                                <th scope="col" class="hide-sm">YG</th>
+                                <th scope="col">AV</th>
+                                <th scope="col">Son 5</th>
+                                <th scope="col">P</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+                            @foreach (var team in Model)
+                            {
+                                var goalDifferenceText =
+                                team.GoalDifference > 0
+                                ? $"+{team.GoalDifference}"
+                                : team.GoalDifference.ToString();
+
+                                <tr class="std-row">
+                                    <td>
+                                        <span class="pos-num">
+                                            @team.Position
+                                        </span>
+                                    </td>
+
+                                    <td>
+                                        <div class="team-cell">
+                                            <div class="t-logo">
+                                                @if (!string.IsNullOrWhiteSpace(team.LogoUrl))
+                                                {
+                                                    <img src="@team.LogoUrl"
+                                                         alt="@team.TeamName"
+                                                         onerror="this.onerror=null; this.parentNode.textContent='⚽';" />
+                                                }
+                                                else
+                                                {
+                                                    <span>⚽</span>
+                                                }
+                                            </div>
+
+                                            <div class="t-name">
+                                                <span>@team.TeamName</span>
+                                            </div>
+                                        </div>
+                                    </td>
+
+                                    <td class="s-mp">@team.Played</td>
+                                    <td class="s-w">@team.Won</td>
+                                    <td class="s-d">@team.Drawn</td>
+                                    <td class="s-l">@team.Lost</td>
+
+                                    <td class="s-gf hide-sm">
+                                        @team.GoalsFor
+                                    </td>
+
+                                    <td class="s-ga hide-sm">
+                                        @team.GoalsAgainst
+                                    </td>
+
+                                    <td class="s-gd">
+                                        @goalDifferenceText
+                                    </td>
+
+                                    <td>
+                                        <div class="form-row">
+                                            @if (team.LastFiveForm.Count == 0)
+                                            {
+                                                <span>—</span>
+                                            }
+                                            else
+                                            {
+                                                @foreach (var result in team.LastFiveForm)
+                                                {
+                                                    var formStyle = result switch
+                                                    {
+                                                        "W" => ("fp-w", "Galibiyet"),
+                                                        "D" => ("fp-d", "Beraberlik"),
+                                                        "L" => ("fp-l", "Mağlubiyet"),
+                                                        _ => ("", "Bilinmiyor")
+                                                    };
+
+                                                    <div class="fp @formStyle.Item1"
+                                                         title="@formStyle.Item2"
+                                                         aria-label="@formStyle.Item2">
+                                                        @result
+                                                    </div>
+                                                }
+                                            }
+                                        </div>
+                                    </td>
+
+                                    <td>
+                                        <div class="s-pts">
+                                            @team.Points
+                                        </div>
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+
+                <p class="mt-3" style="color:var(--t2); font-size:12px;">
+                    O: Oynanan · G: Galibiyet · B: Beraberlik ·
+                    M: Mağlubiyet · AG: Atılan gol ·
+                    YG: Yenilen gol · AV: Averaj · P: Puan
+                </p>
+
+                <p style="color:var(--t2); font-size:12px;">
+                    Son 5 maç: W = Galibiyet, D = Beraberlik,
+                    L = Mağlubiyet. En yeni sonuç sağdadır.
+                </p>
+            }
+
+        </div>
+    </div>
+</main>
