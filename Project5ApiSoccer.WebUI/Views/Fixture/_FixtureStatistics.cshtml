@@ -1,0 +1,104 @@
+﻿@model Project5ApiSoccer.WebUI.Models.FixtureDetailViewModel
+@using System.Globalization
+
+<div class="dc">
+    <div class="dc-title">
+        <i class="bi bi-graph-up me-2" style="color:var(--green)"></i>
+        Maç İstatistikleri
+    </div>
+
+    @if (Model.Statistics == null)
+    {
+        <p>Bu maç için henüz istatistik eklenmedi.</p>
+    }
+    else
+    {
+        var stats = Model.Statistics;
+
+        var rows = new[]
+        {
+        new
+        {
+        Label = "Topa sahip olma",
+        Home = stats.HomePossession,
+        Away = stats.AwayPossession,
+        Suffix = "%"
+        },
+        new
+        {
+        Label = "Toplam şut",
+        Home = stats.HomeTotalShots,
+        Away = stats.AwayTotalShots,
+        Suffix = ""
+        },
+        new
+        {
+        Label = "İsabetli şut",
+        Home = stats.HomeShotsOnTarget,
+        Away = stats.AwayShotsOnTarget,
+        Suffix = ""
+        },
+        new
+        {
+        Label = "Korner",
+        Home = stats.HomeCorners,
+        Away = stats.AwayCorners,
+        Suffix = ""
+        },
+        new
+        {
+        Label = "Faul",
+        Home = stats.HomeFouls,
+        Away = stats.AwayFouls,
+        Suffix = ""
+        }
+        };
+
+        foreach (var row in rows)
+        {
+            double total = (double)row.Home + row.Away;
+
+            double homePercent = total > 0
+            ? row.Home / total * 100
+            : 0;
+
+            double awayPercent = total > 0
+            ? row.Away / total * 100
+            : 0;
+
+            var homeWidth =
+            homePercent.ToString("0.##", CultureInfo.InvariantCulture);
+
+            var awayWidth =
+            awayPercent.ToString("0.##", CultureInfo.InvariantCulture);
+
+            <div class="stat-r">
+                <div class="sv-h">@(row.Home)@(row.Suffix)</div>
+                <div class="sl">@row.Label</div>
+                <div class="sv-a">@(row.Away)@(row.Suffix)</div>
+            </div>
+
+            <div class="bar-r" aria-hidden="true">
+                <div class="bh">
+                    <div class="f" style="width:@(homeWidth)%"></div>
+                </div>
+
+                <div></div>
+
+                <div class="ba">
+                    <div class="f" style="width:@(awayWidth)%"></div>
+                </div>
+            </div>
+        }
+
+        <div class="d-flex justify-content-between gap-3 mt-4">
+            <span style="color:var(--blue)">
+                @Model.Fixture.HomeTeamName
+            </span>
+
+            <span style="color:var(--live)">
+                @Model.Fixture.AwayTeamName
+            </span>
+        </div>
+    }
+</div>

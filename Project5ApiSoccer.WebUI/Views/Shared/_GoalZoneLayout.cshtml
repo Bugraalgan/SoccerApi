@@ -1,0 +1,118 @@
+﻿@{
+    var pageCss = ViewData["PageCss"]?.ToString() ?? "home.css";
+    var activePage = ViewData["ActivePage"]?.ToString();
+}
+
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>@ViewData["Title"] — GoalZone</title>
+
+    <link rel="stylesheet"
+          href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" />
+
+    <link rel="stylesheet"
+          href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
+
+    <link rel="stylesheet"
+          href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;500;600;700;800;900&family=Barlow:wght@300;400;500;600;700&display=swap" />
+
+    <link rel="stylesheet"
+          href="@Url.Content("~/css/goalzone/" + pageCss)"
+          asp-append-version="true" />
+
+    @await RenderSectionAsync("Styles", required: false)
+</head>
+<body>
+    <nav class="nb">
+        <div class="nb-inner">
+            <a asp-controller="Home" asp-action="Index" class="brand">
+                <div class="brand-ico">⚽</div>
+                <span class="brand-txt">Goal<span>Zone</span></span>
+            </a>
+
+            <div class="nav-links d-none d-lg-flex">
+                <a asp-controller="Home" asp-action="Index"
+                   class="nl @(activePage == "Home" ? "active" : "")">
+                    Ana Sayfa
+                </a>
+
+                <a asp-controller="Fixture" asp-action="Index"
+                   class="nl @(activePage == "Fixtures" ? "active" : "")">
+                    Fikstür
+                </a>
+
+                <a asp-controller="Standing" asp-action="Index"
+                   class="nl @(activePage == "Standings" ? "active" : "")">
+                    Puan Durumu
+                </a>
+            </div>
+
+            <button type="button" class="tog d-lg-none" id="tog"
+                    aria-label="Menüyü aç veya kapat"
+                    aria-controls="mobMenu" aria-expanded="false">
+                <i class="bi bi-list"></i>
+            </button>
+        </div>
+
+        <div class="mob-menu" id="mobMenu">
+            <div class="wrap">
+                <a asp-controller="Home" asp-action="Index"
+                   class="nl d-block @(activePage == "Home" ? "active" : "")">
+                    Ana Sayfa
+                </a>
+
+                <a asp-controller="Fixture" asp-action="Index"
+                   class="nl d-block @(activePage == "Fixtures" ? "active" : "")">
+                    Fikstür
+                </a>
+
+                <a asp-controller="Standing" asp-action="Index"
+                   class="nl d-block @(activePage == "Standings" ? "active" : "")">
+                    Puan Durumu
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    @RenderBody()
+
+    <footer class="ft">
+        <div class="wrap">
+            <div class="ft-brand">Goal<span>Zone</span></div>
+
+            <p class="ft-desc">
+                Premier League 2023/2024 sezonu:
+                maç sonuçları, fikstür ve puan durumu.
+            </p>
+
+            <div class="ft-bot">
+                <span>GoalZone — Soccer API Projesi</span>
+                <span>2023/2024 Sezonu</span>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+        const menuButton = document.getElementById("tog");
+        const mobileMenu = document.getElementById("mobMenu");
+
+        menuButton.addEventListener("click", () => {
+            const isOpen = mobileMenu.classList.toggle("open");
+
+            menuButton.setAttribute("aria-expanded", String(isOpen));
+
+            menuButton.innerHTML = isOpen
+                ? '<i class="bi bi-x-lg"></i>'
+                : '<i class="bi bi-list"></i>';
+        });
+    </script>
+
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

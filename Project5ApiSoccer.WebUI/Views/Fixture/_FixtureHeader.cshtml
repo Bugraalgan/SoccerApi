@@ -1,0 +1,101 @@
+﻿@model Project5ApiSoccer.WebUI.Dtos.FixtureDtos.ResultFixtureDto
+@using Project5ApiSoccer.WebUI.Enums
+
+@{
+    var statusText = Model.Status switch
+    {
+        MatchStatus.NotStarted => "Henüz oynanmadı",
+        MatchStatus.InProgress => "Devam ediyor",
+        MatchStatus.Completed => "Maç sona erdi",
+        _ => "Bilinmiyor"
+    };
+}
+
+<section class="hero">
+    <div class="wrap">
+        <div class="hero-badges">
+            <span class="hbadge hb-gold">
+                <i class="bi bi-trophy-fill me-1"></i>
+                Premier League · Hafta @Model.WeekNumber
+            </span>
+
+            <span class="hbadge hb-gray">
+                @statusText
+            </span>
+        </div>
+
+        <div class="hero-grid">
+            <div class="h-team">
+                <div class="h-logo">
+                    @if (!string.IsNullOrWhiteSpace(Model.HomeTeamLogoUrl))
+                    {
+                        <img src="@Model.HomeTeamLogoUrl"
+                             alt="@Model.HomeTeamName"
+                             onerror="this.onerror=null; this.parentNode.textContent='⚽';" />
+                    }
+                    else
+                    {
+                        <span>⚽</span>
+                    }
+                </div>
+
+                <div class="h-name">@Model.HomeTeamName</div>
+                <div class="h-type">Ev Sahibi</div>
+            </div>
+
+            <div class="h-score-c">
+                <div class="h-sc">
+                    @(Model.HomeFullTimeScore?.ToString() ?? "-")
+                    –
+                    @(Model.AwayFullTimeScore?.ToString() ?? "-")
+                </div>
+
+                @if (Model.HomeHalfTimeScore.HasValue &&
+                                Model.AwayHalfTimeScore.HasValue)
+                {
+                    <div class="h-ht">
+                        <i class="bi bi-hourglass-split me-1"></i>
+                        İY: @Model.HomeHalfTimeScore – @Model.AwayHalfTimeScore
+                    </div>
+                }
+
+                <div class="h-ft">@statusText</div>
+            </div>
+
+            <div class="h-team">
+                <div class="h-logo">
+                    @if (!string.IsNullOrWhiteSpace(Model.AwayTeamLogoUrl))
+                    {
+                        <img src="@Model.AwayTeamLogoUrl"
+                             alt="@Model.AwayTeamName"
+                             onerror="this.onerror=null; this.parentNode.textContent='⚽';" />
+                    }
+                    else
+                    {
+                        <span>⚽</span>
+                    }
+                </div>
+
+                <div class="h-name">@Model.AwayTeamName</div>
+                <div class="h-type">Deplasman</div>
+            </div>
+        </div>
+
+        <div class="info-strip">
+            <div class="istrip">
+                <i class="bi bi-geo-alt-fill"></i>
+                <span>@Model.StadiumName</span>
+            </div>
+
+            <div class="istrip">
+                <i class="bi bi-calendar3"></i>
+                <span>@Model.MatchDate.ToString("dd.MM.yyyy")</span>
+            </div>
+
+            <div class="istrip">
+                <i class="bi bi-clock"></i>
+                <span>@Model.MatchDate.ToString("HH:mm")</span>
+            </div>
+        </div>
+    </div>
+</section>

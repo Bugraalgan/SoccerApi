@@ -1,0 +1,33 @@
+﻿@model Project5ApiSoccer.WebUI.Models.FixtureDetailViewModel
+
+@{
+    Layout = "_GoalZoneLayout";
+    ViewData["Title"] =
+        $"{Model.Fixture.HomeTeamName} - {Model.Fixture.AwayTeamName}";
+    ViewData["PageCss"] = "match-detail.css";
+    ViewData["ActivePage"] = "Home";
+}
+
+<partial name="_FixtureHeader" model="Model.Fixture" />
+
+<main class="content" style="color:var(--t1);">
+    <div class="wrap">
+        <a asp-controller="Home"
+           asp-action="Index"
+           asp-route-weekNumber="@Model.Fixture.WeekNumber"
+           class="back-btn">
+            <i class="bi bi-arrow-left"></i>
+            Haftanın sonuçlarına dön
+        </a>
+
+        <div class="row g-4">
+            <div class="col-lg-7">
+                <partial name="_FixtureEvents" model="Model" />
+            </div>
+
+            <div class="col-lg-5">
+                <partial name="_FixtureStatistics" model="Model" />
+            </div>
+        </div>
+    </div>
+</main>
